@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Większa niż każdy problem...</title>
+    <style>
+        /* --- GŁÓWNE STYLE STRONY --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background-color: #050510; /* Głęboka czerń na start */
+        }
+
+        /* --- KONTENER SCENY --- */
+        .scene-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- CHAOTYCZNE TŁO (Symbol problemów) --- */
+        .chaos-background {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 1;
+            /* Nałożone na siebie, poruszające się gradienty tworzą wrażenie niepokoju */
+            background: 
+                repeating-linear-gradient(45deg, #1a1a2a, #1a1a2a 10px, #2a2a3a 10px, #2a2a3a 20px),
+                repeating-linear-gradient(-45deg, #1a1a2a, #1a1a2a 10px, #2a2a3a 10px, #2a2a3a 20px);
+            background-size: 200% 200%;
+            opacity: 0.8;
+            animation: move-chaos 20s linear infinite;
+        }
+
+        @keyframes move-chaos {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        /* --- ROZPRASZAJĄCE ŚWIATŁO (Symbol miłości) --- */
+        .light-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            width: 1px;
+            height: 1px;
+            border-radius: 50%;
+            /* Ciepłe, rozchodzące się światło */
+            background: radial-gradient(circle, rgba(255, 223, 186, 0.7) 0%, rgba(255, 105, 180, 0.3) 50%, transparent 70%);
+            /* Animacja rozszerzania się światła */
+            animation: expand-light 5s 1s ease-out forwards;
+        }
+
+        @keyframes expand-light {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            30% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(50); /* Skala musi być duża, by zakryć ekran */
+                opacity: 1;
+            }
+        }
+
+        /* --- TREŚĆ NA PIERWSZYM PLANIE --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            /* Pojawia się z opóźnieniem, gdy światło już się rozprzestrzeni */
+            opacity: 0;
+            animation: fade-in-content 3s 3s ease-in forwards;
+        }
+
+        @keyframes fade-in-content {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            /* Piękna poświata, która pasuje do światła miłości */
+            text-shadow: 0 0 10px #fff, 0 0 25px #ffc0cb, 0 0 40px #ff69b4;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* --- SERDUSZKO NA DOLE --- */
+        .bottom-heart-container {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            opacity: 0;
+            animation: fade-in-content 3s 3.5s ease-in forwards; /* Pojawia się chwilę po tekście */
+        }
+        
+        .bottom-heart-link {
+            text-decoration: none;
+            font-size: 2.5rem;
+            color: #ff4757;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.8);
+            display: inline-block;
+            animation: beat 1.8s infinite ease-in-out;
+            transition: transform 0.2s;
+        }
+
+        .bottom-heart-link:hover {
+            transform: scale(1.2);
+            text-shadow: 0 0 25px rgba(255, 71, 87, 1);
+        }
+        
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Poprawki dla mniejszych ekranów (telefonów) */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .bottom-heart-link {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene-container">
+        
+        <!-- Tło symbolizujące problemy -->
+        <div class="chaos-background"></div>
+
+        <!-- Światło miłości, które rozprasza mrok -->
+        <div class="light-pulse"></div>
+        
+        <!-- Główna treść pojawiająca się w świetle -->
+        <div class="content">
+            <h1>Moja miłość jest większa<br>od każdego problemu,<br>który stanie nam na drodze</h1>
+        </div>
+
+        <!-- Serduszko na dole prowadzące do finału -->
+        <div class="bottom-heart-container">
+            <a href="https://emilkajestesmoja.github.io/strona6/" class="bottom-heart-link" title="Ostatni krok...">
+                ❤
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
